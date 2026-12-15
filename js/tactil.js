@@ -12,7 +12,7 @@
   ];
   const estilo = document.createElement('style');
   estilo.textContent = `
-    html, body { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    html, body, canvas { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     .tactil { position: fixed; width: 17vmin; height: 17vmin; border-radius: 50%; border: 2px solid rgba(255,255,255,.6);
       background: rgba(28,21,36,.45); color: #fff; font: bold 4vmin sans-serif; touch-action: none; padding: 0; }
     .tactil.on { background: rgba(255,255,255,.4); }`;
@@ -28,6 +28,13 @@
     document.body.appendChild(b);
   }
   addEventListener('contextmenu', e => e.preventDefault());
+  // Sin zoom: ni pellizco, ni doble toque, ni el zoom de iOS. Como esto también apaga el «click» que el
+  // navegador inventa al tocar, el toque en el lienzo se le pasa al juego a mano.
+  document.querySelector('meta[name=viewport]').content = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';
+  for (const t of ['touchstart', 'touchmove', 'touchend', 'gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(t, e => e.preventDefault(), { passive: false });
+  const lienzo = document.getElementById('juego');
+  lienzo.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') lienzo.dispatchEvent(new MouseEvent('mousedown', { clientX: e.clientX, clientY: e.clientY })); });
+  lienzo.addEventListener('pointerup', () => J.audio.desbloquear());
   // El celu cambia de tamaño al esconder la barra o girar: volver a encajar el lienzo.
   const encajar = () => setTimeout(() => dispatchEvent(new Event('resize')), 300);
   addEventListener('orientationchange', encajar); encajar();
