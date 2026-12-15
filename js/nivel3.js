@@ -289,7 +289,7 @@ J.nivel3 = (op = {}) => {
         if (reina.x < hasta) { reina.x += 95 * dt; reina.fase += dt * 9; }
         else if (!reina.hablo) {
           reina.hablo = true;
-          J.dialogo.decir([{ q: 'reina', t: '¿Qué fue todo ese ruido? ¿Te estabas peleando con un mosquito?' }, { q: 'reina', t: 'Bueno, gordi... ¿vamos a dormir?' }], () => J.irA(J.final));
+          J.dialogo.decir([{ q: 'reina', t: '¿Qué fue todo ese ruido? ¿Te estabas peleando con un mosquito?' }, { q: 'reina', t: 'Espero que no me hayas manchado la pared.' }, { q: 'reina', t: 'Bueno, gordi... ¿vamos a dormir?' }], () => J.irA(J.final));
         }
       }
       J.seguir(cam, peleando ? J.W / 2 : cx, ANCHO, dt);

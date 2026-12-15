@@ -81,7 +81,7 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
   - Mitad (x > 2110): «Sé que parece que estoy haciendo demasiado. Tareas herculeanas, dirán algunos.» / «Pero van a ver que vale la pena.»
   - Final, al interactuar con la reina (x = 4150):
     - Reina: «¡Jadi! ¿Viniste hasta acá por las botas? ¡Te dije que yo las iba a buscar!»
-    - Reina: «No hacía falta, mi amor... Bueno, gracias. Te ganaste un título de honor: ¡Chanturria!» (aparece el cartel «Título de honor obtenido: Chanturria»). Desde acá, en el nombre del cuadro de diálogo se tacha «Sir» y queda «~~Sir~~ Chanturria Jad» por el resto del juego.
+    - Reina: «Y encima tardaste un poquito, eh. Igual te ganaste un título de honor: ¡Chanturria!» (aparece el cartel «Título de honor obtenido: Chanturria»). Desde acá, en el nombre del cuadro de diálogo se tacha «Sir» y queda «~~Sir~~ Chanturria Jad» por el resto del juego.
     - Jad: «Chanturria... Esto va directo al currículum.»
     - Reina: «Bueno, me voy a correr un ratito. Hablamos después, ¿sí? ¡Besito!»
     - La reina sale disparada hacia la derecha levantando polvo.
@@ -142,7 +142,7 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
   - Cualquiera de las dos saca una vida. Al terminar queda clavado 1,5 s: ahí se le pega (hasta 2 toallazos por vez). También se le puede pegar en el aire si se llega.
   - Con la mitad de la vida se enoja («¡Se enojó!»): la picada marca solo 0,36 s y la embestida es de ida y vuelta (hay que saltar dos veces).
   - Al llegar a 0 sale volando al cielo.
-- Entra la reina por la entrada del patio: «¿Qué fue todo ese ruido? ¿Te estabas peleando con un mosquito?» / «Bueno, gordi... ¿vamos a dormir?»
+- Entra la reina por la entrada del patio: «¿Qué fue todo ese ruido? ¿Te estabas peleando con un mosquito?» / «Espero que no me hayas manchado la pared.» / «Bueno, gordi... ¿vamos a dormir?»
 
 ### 5.7 Final
 
