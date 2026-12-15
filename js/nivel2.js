@@ -4,6 +4,7 @@ J.nivel2 = (op = {}) => {
   const D = J.dibujos, S = J.SUELO, R = J.rect;
   const ANCHO = 3200, ARENA = 2240, HORNO = 1200, PORTAL = 3070;
   J.vidas = 3;
+  J.chanturria = J.chanturria || 1e-9;   // título ya ganado (también al entrar por atajo)
 
   const estante = (x, y, w = 130) => ({ x, y, w, h: 12, unaVia: true });
   const estantes = [

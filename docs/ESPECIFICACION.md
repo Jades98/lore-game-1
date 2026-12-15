@@ -48,6 +48,7 @@ La tecla F existe porque muchas laptops bloquean el touchpad mientras se usa el 
 - **Monólogo interno**: los pensamientos de Sir Jad salen en cursiva con la etiqueta «pensando». Los diálogos pausan el juego.
 - El cuadro de diálogo va arriba de la pantalla, para no tapar a los personajes, que están parados abajo.
 - **Franjas de cine**: en las cinemáticas (cualquier diálogo, la cabalgata y el final) la imagen se achica con dos franjas negras, arriba y abajo, que entran y salen en 0,35 s. Al volver a jugar, desaparecen.
+- **Voz de la Reina**: dulce, tierna y graciosa; habla con diminutivos y apodos («Jadi», «gordi», «porfi», «amor»).
 - **Muletilla**: cada vez que Sir Jad comenta lo que está haciendo, reconoce que parece demasiado y cierra siempre con la misma frase, «Pero van a ver que vale la pena.» (mitad y final del nivel 1, Bruce amigo, aparición del mosquito). El remate llega en el final: «¿Qué les dije?» / «Valió cada minuto.»
 - Los diálogos originales de Jades se pulieron el 2026-12-15 a pedido suyo (más prolijos, partidos en líneas cortas y con algunos remates agregados); los de abajo son los vigentes.
 - **Acciones**: base (moverse, saltar, interactuar) → cargar ingredientes (nivel 2) → montar a Bruce (fin del nivel 2) → toallazo (nivel 3).
@@ -79,9 +80,10 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
   - Inicio: «Primera misión del día: llevarle sus botas de obra a la Reina.» / «Y rápido, antes de que se lastime esos piecitos talle XXS.»
   - Mitad (x > 2110): «Sé que parece que estoy haciendo demasiado. Tareas herculeanas, dirán algunos.» / «Pero van a ver que vale la pena.»
   - Final, al interactuar con la reina (x = 4150):
-    - Reina: «¡Gracias, Jadi! Te ganaste el título de honor: Chanturria.» (aparece el cartel «Título de honor obtenido: Chanturria»)
+    - Reina: «¡Jadiii! ¡Mis botitas! Gracias, mi amor, me salvaste.»
+    - Reina: «Por semejante hazaña te ganaste un título de honor: ¡Chanturria!» (aparece el cartel «Título de honor obtenido: Chanturria»). Desde acá, en el nombre del cuadro de diálogo se tacha «Sir» y queda «~~Sir~~ Chanturria Jad» por el resto del juego.
     - Jad: «Chanturria... Esto va directo al currículum.»
-    - Reina: «¡Me voy a correr! Hablamos después.»
+    - Reina: «Bueno, me voy a correr un ratito. Hablamos después, ¿sí? ¡Besito!»
     - La reina sale disparada hacia la derecha levantando polvo.
     - Jad: «Sí: crucé una obra entera esquivando ladrillos y ella se fue corriendo.»
     - Jad: «Pero van a ver que vale la pena.»
@@ -125,12 +127,13 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
 - 10 invitados: 4 en el patio y 6 adentro, paseando y hablando.
 - Inicio: «Llegamos al castillo de la Reina justo a tiempo. Gracias, Bruce.» / «Hay... bastante gente. Vamos al cuarto de trono.»
 - Puerta, primera vez:
-  - Reina: «Jadi, necesito que eches a todos para tener paz y privacidad.»
-  - Reina: «Tomá. Con esto deberías poder.»
+  - Reina: «Jadi, amor... ¿me hacés un favorcito?»
+  - Reina: «Necesito que eches a todos, porfi. Quiero un poquito de paz y privacidad.»
+  - Reina: «Tomá, con esto vas a poder. Yo confío en vos.»
   - Jad: «Una toalla. Perfecto. Domé a un cancerbero a puras caricias; esto es un lujo.» → recibe la toalla. Cartel «Nueva acción: ¡Toallazo!».
 - Toallazo: alcance de 88 px hacia donde se apunta, 0,38 s entre golpes. Cada invitado golpeado sale volando con un «¡PAF!» y una despedida.
-- Puerta con invitados todavía: «Todavía escucho gente, Jadi.» (agregada)
-- Casa vacía, puerta: Reina: «Gracias, gordi.» / «Pero «todos» te incluye a vos. Andá al patio y esperame ahí.» / Jad: «Ah. Yo también. Entendido.» El motivo no se explica nunca: queda implícito.
+- Puerta con invitados todavía: «Gordi... todavía escucho gente. Dale, que vos podés.» (agregada)
+- Casa vacía, puerta: Reina: «¡Ay, gracias, gordi! Sos el mejor.» / «Pero... «todos» te incluye a vos, eh.» / «Andá al patio y esperame ahí, porfi. Ya voy.» / Jad: «Ah. Yo también. Entendido.» El motivo no se explica nunca: queda implícito.
 - Al llegar al patio: **jefe Mosquito Gigante** (10 de vida).
   - Jad: «¿Y ese zumbido?» → el mosquito baja hasta quedar a la vista → Jad: «Un mosquito gigante. Ya sé, ya sé: parece demasiado.» / «Pero van a ver que vale la pena.»
   - Sobrevuela 1,5 s y elige un ataque (alterna, con algo de azar):
@@ -139,7 +142,7 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
   - Cualquiera de las dos saca una vida. Al terminar queda clavado 1,5 s: ahí se le pega (hasta 2 toallazos por vez). También se le puede pegar en el aire si se llega.
   - Con la mitad de la vida se enoja («¡Se enojó!»): la picada marca solo 0,36 s y la embestida es de ida y vuelta (hay que saltar dos veces).
   - Al llegar a 0 sale volando al cielo.
-- Entra la reina por la entrada del patio: «Bueno, gordi, ¿vamos a dormir?»
+- Entra la reina por la entrada del patio: «¿Le ganaste a un mosquito gigante por mí? ¡Mi héroe!» / «Bueno, gordi... ¿vamos a dormir?»
 
 ### 5.7 Final
 

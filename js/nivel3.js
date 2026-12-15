@@ -4,6 +4,7 @@ J.nivel3 = (op = {}) => {
   const D = J.dibujos, S = J.SUELO, R = J.rect;
   const ANCHO = 2180, CASA = 900, PUERTA = 2080, SILLON = 1095;
   J.vidas = 3;
+  J.chanturria = J.chanturria || 1e-9;   // título ya ganado (también al entrar por atajo)
 
   const solidos = [{ x: -200, y: S, w: ANCHO + 400, h: 200 }];
   const FRASES = ['bla, bla, bla', 'jajaja', '¿hay hielo?', '¿y la torta?', '¡qué linda casa!', '¿quién trajo fernet?', 'yo me quedo un ratito más'];
@@ -57,14 +58,14 @@ J.nivel3 = (op = {}) => {
   function puerta() {
     const R_ = t => ({ q: 'reina', t });
     if (fase === 'llegada') {
-      J.dialogo.decir([R_('Jadi, necesito que eches a todos para tener paz y privacidad.'), R_('Tomá. Con esto deberías poder.'), 'Una toalla. Perfecto. Domé a un cancerbero a puras caricias; esto es un lujo.'], () => {
+      J.dialogo.decir([R_('Jadi, amor... ¿me hacés un favorcito?'), R_('Necesito que eches a todos, porfi. Quiero un poquito de paz y privacidad.'), R_('Tomá, con esto vas a poder. Yo confío en vos.'), 'Una toalla. Perfecto. Domé a un cancerbero a puras caricias; esto es un lujo.'], () => {
         fase = 'echar'; p.toalla = true; toallaVuelo = 0.8;
         J.audio.sfx('fanfarria');
         J.cartel('Nueva acción: ¡Toallazo!', 'Click para chicotear la toalla hacia donde apuntes (o tecla F)', 7);
       });
-    } else if (fase === 'echar') J.dialogo.decir([R_('Todavía escucho gente, Jadi.')]);
-    else if (fase === 'vacia') J.dialogo.decir([R_('Gracias, gordi.'), R_('Pero «todos» te incluye a vos. Andá al patio y esperame ahí.'), 'Ah. Yo también. Entendido.'], () => { fase = 'alPatio'; });
-    else if (fase === 'alPatio') J.dialogo.decir([R_('Al patio, gordi. Ya voy.')]);
+    } else if (fase === 'echar') J.dialogo.decir([R_('Gordi... todavía escucho gente. Dale, que vos podés.')]);
+    else if (fase === 'vacia') J.dialogo.decir([R_('¡Ay, gracias, gordi! Sos el mejor.'), R_('Pero... «todos» te incluye a vos, eh.'), R_('Andá al patio y esperame ahí, porfi. Ya voy.'), 'Ah. Yo también. Entendido.'], () => { fase = 'alPatio'; });
+    else if (fase === 'alPatio') J.dialogo.decir([R_('Al patio, gordi, porfi. Ya voy, ya voy.')]);
   }
 
   function actualizarInvitados(dt) {
@@ -288,7 +289,7 @@ J.nivel3 = (op = {}) => {
         if (reina.x < hasta) { reina.x += 95 * dt; reina.fase += dt * 9; }
         else if (!reina.hablo) {
           reina.hablo = true;
-          J.dialogo.decir([{ q: 'reina', t: 'Bueno, gordi, ¿vamos a dormir?' }], () => J.irA(J.final));
+          J.dialogo.decir([{ q: 'reina', t: '¿Le ganaste a un mosquito gigante por mí? ¡Mi héroe!' }, { q: 'reina', t: 'Bueno, gordi... ¿vamos a dormir?' }], () => J.irA(J.final));
         }
       }
       J.seguir(cam, peleando ? J.W / 2 : cx, ANCHO, dt);

@@ -3,6 +3,7 @@
 J.nivel1 = (op = {}) => {
   const D = J.dibujos, S = J.SUELO, ANCHO = 4400, R = J.rect;
   J.vidas = 3;
+  J.chanturria = 0;                 // el título todavía no se ganó
 
   const piso = (a, b) => ({ x: a, y: S, w: b - a, h: 200 });
   const viga = (x, y, w, mov) => ({ x, y, w, h: 14, unaVia: true, x0: x, y0: y, mov, dx: 0, dy: 0 });
@@ -32,9 +33,10 @@ J.nivel1 = (op = {}) => {
     p.congelado = true;
     J.audio.sfx('agarrar');
     J.dialogo.decir([
-      { q: 'reina', t: '¡Gracias, Jadi! Te ganaste el título de honor: Chanturria.', al: () => { J.cartel('Título de honor obtenido', '«Chanturria»'); J.audio.sfx('fanfarria'); } },
+      { q: 'reina', t: '¡Jadiii! ¡Mis botitas! Gracias, mi amor, me salvaste.' },
+      { q: 'reina', t: 'Por semejante hazaña te ganaste un título de honor: ¡Chanturria!', al: () => { J.chanturria = -1; J.cartel('Título de honor obtenido', '«Chanturria»'); J.audio.sfx('fanfarria'); } },
       'Chanturria... Esto va directo al currículum.',
-      { q: 'reina', t: '¡Me voy a correr! Hablamos después.' },
+      { q: 'reina', t: 'Bueno, me voy a correr un ratito. Hablamos después, ¿sí? ¡Besito!' },
     ], () => { huida = 1; J.audio.sfx('zum'); });
   }
 

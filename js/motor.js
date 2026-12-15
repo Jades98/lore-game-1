@@ -211,7 +211,16 @@ const J = window.J = { W: 960, H: 540, SUELO: 470, vidas: 3, reloj: 0 };
       J.dibujos.retrato(c, l.q, x + 64, y + 70);
       c.restore();
       c.strokeStyle = P.color; c.lineWidth = 3; c.beginPath(); c.arc(x + 64, y + 64, 46, 0, 6.2832); c.stroke();
-      J.texto(c, P.nombre + (l.pensar ? '  ·  pensando' : ''), x + 128, y + 22, { tam: 15, negrita: true, color: P.color, alin: 'left' });
+      const rotulo = l.pensar ? '  ·  pensando' : '', est = { tam: 15, negrita: true, color: P.color, alin: 'left' };
+      if (l.q === 'jad' && J.chanturria) {               // título de honor: se tacha «Sir» y pasa a ser «Chanturria Jad»
+        if (J.chanturria < 0) J.chanturria = J.reloj;
+        const k = J.limitar((J.reloj - J.chanturria) / 0.5, 0, 1), lx = x + 128, ly = y + 22;
+        c.font = `bold 15px ${J.FUENTE}`;
+        const wSir = c.measureText('Sir').width, wEsp = c.measureText('Sir ').width;
+        J.texto(c, 'Sir', lx, ly, Object.assign({}, est, { color: 'rgba(240,147,125,.7)' }));
+        c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.moveTo(lx - 2, ly + 1.5); c.lineTo(lx - 2 + (wSir + 4) * k, ly - 1.5); c.stroke();
+        J.texto(c, (k >= 1 ? 'Chanturria ' : '') + 'Jad' + rotulo, lx + wEsp + 4, ly, est);
+      } else J.texto(c, P.nombre + rotulo, x + 128, y + 22, est);
       c.font = `${l.pensar ? 'italic ' : ''}19px ${J.FUENTE}`;
       c.textAlign = 'left'; c.textBaseline = 'middle';
       c.fillStyle = l.pensar ? '#e6dcff' : '#ffffff';
