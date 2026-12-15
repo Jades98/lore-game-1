@@ -40,9 +40,10 @@
   J.intro = () => {
     const L = [
       'Bienvenidos a nuestra historia.',
-      'Hoy les voy a contar de la mujer más importante de este mundo: la Reina Peluchita.',
-      'Es compacta, abrazable y corre como misil. Y no hay nada que no haría por ella.',
-      'Así que acompáñenme en mis travesías, coloreadas con una pequeña pizca, apenas notable, de exageración.',
+      'Hoy les voy a contar sobre la mujer más importante del mundo: la Reina Peluchita.',
+      'Es compacta, abrazable y corre como un misil.',
+      'No hay nada que yo no haría por ella. Nada. Ya lo van a comprobar.',
+      'Así que acompáñenme en mis travesías, contadas con una pizca, apenas perceptible, de exageración.',
     ];
     let i = 0, n = 0;
     return {
@@ -111,6 +112,7 @@
       c.lineTo(J.W, J.H); c.fill();
     };
     return {
+      cine: true,
       actualizar(dt) { t += dt; if (t > 5.4) J.irA(() => J.tarjeta(3)); },
       dibujar(c) {
         c.fillStyle = '#f0906c'; c.fillRect(0, 0, J.W, J.H);                                   // atardecer en franjas planas
@@ -133,13 +135,19 @@
 
   J.final = () => {
     let t = 0, paso = 0, tfin = 0;
-    const PIEL_R = '#f3cdaf';
+    const PIEL_R = '#f3cba6', PIJAMA_R = '#c9a8ff';
+    const K = [470, 244];                                 // el cachete de Sir Jad, donde cae el besito
+    const suave = k => k * k * (3 - 2 * k);
     return {
+      get cine() { return paso < 3; },
       actualizar(dt, enDialogo) {
         if (enDialogo) return;
         t += dt;
-        if (paso === 0 && t > 3.3) { paso = 1; J.audio.sfx('corazon'); J.fx.corazones(486, 236, 10); }
-        if (paso === 1 && t > 5) { paso = 2; J.dialogo.decir(['Yo les dije que valía la pena.'], () => { paso = 3; J.audio.sfx('final'); }); }
+        if (paso === 0 && t > 3.3) {
+          paso = 1; J.audio.sfx('corazon'); J.fx.corazones(K[0] + 8, K[1] - 34, 10);
+          J.fx.texto(K[0] + 6, K[1] - 62, '¡muac!', { tam: 20, color: '#ff8fa5', vida: 1.6 });
+        }
+        if (paso === 1 && t > 5.2) { paso = 2; J.dialogo.decir(['Esto. Todo era por esto.', 'Yo les dije que valía la pena.'], () => { paso = 3; J.audio.sfx('final'); }); }
         if (paso === 3) {
           tfin += dt;
           if (Math.random() < dt * 5) J.fx.emitir({ x: J.azar(0, J.W), y: -10, vy: J.azar(40, 90), vida: 8, tipo: 'corazon', tam: J.azar(5, 10), color: '#ff7a96' });
@@ -147,37 +155,56 @@
         }
       },
       dibujar(c) {
-        const manta = Math.min(1, t / 1.6), abrazo = J.limitar((t - 1.8) / 1.2, 0, 1), beso = paso >= 1;
-        c.fillStyle = '#1d2348'; c.fillRect(0, 0, J.W, J.H);
-        c.fillStyle = '#2a2140'; c.fillRect(0, 470, J.W, 70);
-        R(c, 96, 76, 166, 146, 10, '#3a3560'); R(c, 104, 84, 150, 130, 6, '#0f1433');
-        D.circ(c, 200, 130, 22, '#fff6c9'); D.circ(c, 209, 124, 19, '#0f1433');
-        for (let i = 0; i < 8; i++) D.circ(c, 112 + (i * 37) % 134, 92 + (i * 53) % 110, 1.2, '#fff');
+        const manta = suave(Math.min(1, t / 1.6)), abrazo = suave(J.limitar((t - 1.8) / 1.2, 0, 1)), beso = paso >= 1;
+        const acerca = suave(J.limitar((t - 3.05) / 0.25, 0, 1));
+        // cuarto, de noche
+        c.fillStyle = '#232a62'; c.fillRect(0, 0, J.W, J.H);
+        c.fillStyle = '#171a40'; c.fillRect(0, 470, J.W, 70); c.fillStyle = D.OUT; c.fillRect(0, 468, J.W, 2.6);
+        D.pieza(c, '#fbf3d6', D.fR(96, 76, 166, 146, 0), 2.2); D.pieza(c, '#141636', D.fR(108, 88, 142, 122, 0), 1.6);
+        D.circ(c, 200, 132, 22, '#fbf0c0'); D.circ(c, 209, 126, 19, '#141636');
+        for (let i = 0; i < 8; i++) D.circ(c, 116 + (i * 37) % 126, 96 + (i * 53) % 104, 1.2, '#fbf3d6');
+        c.fillStyle = D.OUT; c.fillRect(176.5, 88, 5, 122); c.fillRect(108, 146.5, 142, 5);
+        c.strokeStyle = D.OUT; c.lineWidth = 2; c.beginPath();
+        for (let x = 0; x <= J.W; x += 12) { const y = 70 + Math.sin(x * 0.012) * 9; x ? c.lineTo(x, y) : c.moveTo(x, y); }
+        c.stroke();
         for (let x = 40; x < J.W; x += 62) {                              // lucecitas
-          const y = 34 + Math.sin(x * 0.012) * 12, a = 0.18 + 0.08 * Math.sin(J.reloj * 3 + x);
-          D.circ(c, x, y, 16, `rgba(255,220,130,${a})`); D.circ(c, x, y, 4, '#ffe9a8');
+          const y = 76 + Math.sin(x * 0.012) * 9, a = 0.26 + 0.1 * Math.sin(J.reloj * 3 + x);
+          D.circ(c, x, y, 11, `rgba(255,220,130,${a})`); D.pieza(c, '#fff0bd', D.fC(x, y, 4.2), 1.2);
         }
-        R(c, 300, 120, 360, 160, 26, '#7a5236'); R(c, 314, 134, 332, 130, 18, '#8d6242');
-        R(c, 290, 228, 380, 280, 18, '#f4efe6');
-        R(c, 316, 192, 160, 70, 28, '#fff'); R(c, 484, 192, 160, 70, 28, '#fff');
-        // Sir Jad
-        R(c, 392, 268, 84, 130, 26, '#e8806a');
-        c.save(); c.translate(436, 240); c.scale(3, 3); D.cabezaJad(c, { ojosCerrados: true, sonrojo: beso }); c.restore();
-        // Reina Peluchita, abrazada
-        const rx = 548 - abrazo * 30 - (beso ? 8 : 0), ry = 250 + abrazo * 8;
-        R(c, rx - 34, ry + 26, 66, 110, 22, '#a9c9e8');
-        c.save(); c.translate(rx, ry); c.rotate(-0.22 * abrazo); c.scale(-2.8, 2.8);
-        D.bustoReina(c, { ojosCerrados: true });
+        // cama
+        D.pieza(c, '#8a5230', D.fR(300, 120, 360, 170, 22), 2.6); D.pieza(c, '#a5673c', D.fR(316, 136, 328, 130, 14), 1.6);
+        D.pieza(c, '#f4efe6', D.fR(290, 228, 380, 300, 16), 2.6);
+        D.pieza(c, '#ffffff', D.fR(312, 190, 166, 74, 28), 2); D.pieza(c, '#ffffff', D.fR(482, 190, 166, 74, 28), 2);
+        // Sir Jad, boca arriba y feliz
+        D.pieza(c, '#e8806a', D.fR(374, 272, 108, 140, 28), 2.2);
+        c.save(); c.translate(424, 238); c.scale(3, 3); D.cabezaJad(c, { ojosCerrados: true }); c.restore();
+        // Reina Peluchita: se arrima, lo abraza y le da un besito en el cachete
+        const ang = -0.2 * abrazo, bx = -2.8 * 13.6, by = 2.8 * 5.6;                 // el piquito, medido desde su cabeza
+        const rx = K[0] + (1 - abrazo) * 50 + (1 - acerca) * 16 - (Math.cos(ang) * bx - Math.sin(ang) * by);
+        const ry = K[1] - (Math.sin(ang) * bx + Math.cos(ang) * by) - (1 - abrazo) * 6;
+        D.pieza(c, PIJAMA_R, D.fR(rx - 34, ry + 30, 76, 120, 26), 2.2);
+        c.save(); c.translate(rx, ry); c.rotate(ang); c.scale(-2.8, 2.8);
+        D.bustoReina(c, { ojosCerrados: true, boca: acerca > 0.5 ? 'beso' : undefined });
         c.restore();
         // manta
-        const y = 500 - manta * 196;
-        R(c, 284, y, 392, 520 - y, 16, '#8fb8e0'); R(c, 284, y, 392, 18, 9, '#b9d6f0');
-        for (let i = 0; i < 12; i++) { const hx = 310 + (i * 97) % 340, hy = y + 40 + (i * 61) % 170; if (hy < 500) J.corazon(c, hx, hy, 5, 'rgba(255,255,255,.35)'); }
-        if (abrazo > 0) { c.globalAlpha = abrazo; R(c, 418, 318, 98, 18, 9, PIEL_R); c.globalAlpha = 1; }
-        D.bruceDormido(c, 600, 478);
-        if (Math.floor(J.reloj * 0.8) % 2) J.texto(c, 'z', 652, 430, { tam: 16, negrita: true, color: '#c9d3ff' });
-        J.texto(c, 'z', 664, 412, { tam: 12, negrita: true, color: '#c9d3ff' });
-        if (beso) J.corazon(c, 490, 196 - Math.min(20, (t - 3.3) * 14), 13 + Math.sin(J.reloj * 6) * 2, '#ff5a7a');
+        const y = 506 - manta * 174, colcha = D.fR(284, y, 392, 560 - y, 16);
+        D.pieza(c, '#8fb8e0', colcha, 2.6);
+        D.dentro(c, colcha, () => {
+          c.fillStyle = '#bcd8f2'; c.fillRect(284, y, 392, 20); c.fillStyle = D.OUT; c.fillRect(284, y + 20, 392, 1.8);
+          for (let i = 0; i < 12; i++) J.corazon(c, 310 + (i * 97) % 340, y + 52 + (i * 61) % 170, 5, 'rgba(255,255,255,.4)');
+        });
+        // el brazo de ella, por arriba de la manta y de Sir Jad
+        if (abrazo > 0.02) {
+          const x1 = rx - 16, y1 = ry + 58, x2 = x1 + (392 - x1) * abrazo, y2 = y1 + 34 * abrazo, mx = (x1 + x2) / 2 + 6, my = y1 - 6;
+          D.curva(c, x1, y1, mx, my, x2, y2, D.OUT, 27); D.curva(c, x1, y1, mx, my, x2, y2, PIEL_R, 23);
+          D.curva(c, x1, y1, (x1 + mx) / 2, (y1 + my) / 2, (x1 + 2 * mx + x2) / 4, (y1 + 2 * my + y2) / 4, PIJAMA_R, 23);   // manga: la primera mitad
+          D.pieza(c, PIEL_R, D.fC(x2 - 1, y2 + 1, 13), 2);
+          for (const d of [-5, 0, 5]) D.linea(c, [x2 - 8, y2 + 1 + d, x2 - 13.5, y2 + 2 + d], D.OUT, 1.3);                  // deditos
+        }
+        D.bruceDormido(c, 600, 466);
+        if (Math.floor(J.reloj * 0.8) % 2) J.texto(c, 'z', 652, 418, { tam: 16, negrita: true, color: '#c9d3ff' });
+        J.texto(c, 'z', 664, 400, { tam: 12, negrita: true, color: '#c9d3ff' });
+        if (beso) J.corazon(c, K[0] + 8, K[1] - 44 - Math.min(20, (t - 3.3) * 14), 13 + Math.sin(J.reloj * 6) * 2, '#ff5a7a');
         if (paso === 3) {
           c.fillStyle = `rgba(11,9,20,${Math.min(0.3, tfin * 0.2)})`; c.fillRect(0, 0, J.W, J.H);
           J.texto(c, 'Fin', 480, 76, { tam: 70, negrita: true, cursiva: true, fuente: J.SERIF, color: '#ffd95a', borde: 'rgba(11,9,20,.7)', grosor: 6 });

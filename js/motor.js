@@ -328,11 +328,15 @@ const J = window.J = { W: 960, H: 540, SUELO: 470, vidas: 3, reloj: 0 };
       escena.actualizar(dt, enDialogo);
     }
     J.fx.actualizar(dt);
+    cine = J.limitar(cine + (J.dialogo.activo || escena.cine ? dt : -dt) / 0.35, 0, 1);
     if (cartel && (cartel.t += dt) > cartel.dur) cartel = null;
     sacudida.t -= dt;
     J.input.limpiar();
   }
 
+  // Las cinemáticas (diálogos y escenas con «cine: true») achican la imagen con dos franjas negras.
+  const FRANJA = 58;
+  let cine = 0;
   function dibujar() {
     const c = ctx;
     c.setTransform(lienzo.width / J.W, 0, 0, lienzo.height / J.H, 0, 0);
@@ -340,6 +344,10 @@ const J = window.J = { W: 960, H: 540, SUELO: 470, vidas: 3, reloj: 0 };
     c.fillStyle = '#08060e';
     c.fillRect(0, 0, J.W, J.H);
     escena.dibujar(c);
+    if (cine > 0) {                                           // franjas de cine en las cinemáticas
+      const h = FRANJA * cine * cine * (3 - 2 * cine);
+      c.fillStyle = '#08060e'; c.fillRect(0, 0, J.W, h); c.fillRect(0, J.H - h, J.W, h);
+    }
     if (cartel) {
       const a = J.limitar(Math.min(cartel.t / 0.3, (cartel.dur - cartel.t) / 0.4), 0, 1), y = (J.dialogo.activo ? 156 : 86) - (1 - a) * 20;
       c.font = `bold 20px ${J.FUENTE}`;

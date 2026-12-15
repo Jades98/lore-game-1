@@ -36,7 +36,7 @@ J.nivel2 = (op = {}) => {
   const b = { x: PORTAL - 40, mira: -1, estado: op.jefe ? 'amaga' : 'oculto', tt: 1.2, cargas: 0, ronda: 0, caricias: 0, fase: 0, dir: -1 };
 
   if (op.jefe) J.cartel('Bruce, el Cancerbero', 'Esquivá sus embestidas. Cuando se canse, acercate y acaricialo con E', 6);
-  else if (!hechas.length) J.dialogo.decir(['Para lo que necesitamos, el paso 1 es conseguir comida. Mucha comida.']);
+  else if (!hechas.length) J.dialogo.decir(['Para lo que tengo en mente, el paso 1 es conseguir comida. Mucha comida.', 'Las recetas están anotadas arriba a la derecha. ¿Qué puede salir mal?']);
 
   const ing = id => ings.find(i => i.id === id);
 
@@ -53,10 +53,10 @@ J.nivel2 = (op = {}) => {
       J.audio.sfx('fanfarria');
       J.fx.rafaga(HORNO, S - 110, 16, { tipo: 'estrella', color: '#ffd95a', tam: 7, vida: 0.9 });
       J.cartel(`¡${r.nombre}!`, `${hechas.length} de 4 comidas listas`);
-      if (hechas.length === 4) J.dialogo.decir(['Con esto alcanza para la ofrenda. Al portal del inframundo.']);
+      if (hechas.length === 4) J.dialogo.decir(['Cuatro platos. Con esto alcanza para la ofrenda.', 'Al portal del inframundo. Un martes cualquiera.']);
     } else {
       barro = 3; J.audio.sfx('error');
-      J.dialogo.decir(['No era así la receta... hay que buscar los ingredientes de nuevo.']);
+      J.dialogo.decir(['Torta de barro. No, no era así la receta... A buscar los ingredientes de nuevo.']);
     }
   }
 
@@ -88,7 +88,7 @@ J.nivel2 = (op = {}) => {
       if (b.caricias < 3) { b.ronda++; b.cargas = 0; b.estado = 'amaga'; b.tt = 1.8; return; }
       b.estado = 'amigo'; fase = 'amigo';
       J.audio.sfx('fanfarria'); J.cartel('¡Bruce es tu amigo!', 'Y tu montura');
-      J.dialogo.decir(['Adiestrar al cancerbero no es nada en comparación a la recompensa que me espera. Y con él puedo alcanzar a la reina.'], () => { fase = 'montar'; b.mira = 1; J.audio.sfx('ladrido'); });
+      J.dialogo.decir(['Adiestrar al Cancerbero no es nada en comparación con la recompensa que me espera.', 'Y con él sí puedo alcanzar a la Reina. ¡Arre, Bruce!'], () => { fase = 'montar'; b.mira = 1; J.audio.sfx('ladrido'); });
     }
   }
 
@@ -264,8 +264,10 @@ J.nivel2 = (op = {}) => {
         if (tf > 1.6) {
           fase = 'jefe'; b.estado = 'amaga'; b.tt = 1.2;
           J.dialogo.decir([
-            'Con una ofrenda de comida invoco al guardián del inframundo: ¡el Cancerbero!',
+            'Con esta ofrenda de comida invoco al guardián del inframundo...',
+            '¡El Cancerbero!',
             { q: 'bruce', t: '¡GUAU!', al: () => J.audio.sfx('ladrido') },
+            'En los libros tenía tres cabezas. Igual impone respeto.',
           ], () => J.cartel('Bruce, el Cancerbero', 'Esquivá sus embestidas. Cuando se canse, acercate y acaricialo con E', 6));
         }
       } else if (fase === 'jefe') {

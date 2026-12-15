@@ -47,6 +47,8 @@ La tecla F existe porque muchas laptops bloquean el touchpad mientras se usa el 
 - Sin vidas: pantalla «Sir Jad necesita un panqueque para continuar» («Enter para darle un panqueque y reintentar») y se reintenta desde el último punto de control (nivel 1), con las comidas ya hechas (nivel 2) o directo en el jefe si ya se había llegado (niveles 2 y 3).
 - **Monólogo interno**: los pensamientos de Sir Jad salen en cursiva con la etiqueta «pensando». Los diálogos pausan el juego.
 - El cuadro de diálogo va arriba de la pantalla, para no tapar a los personajes, que están parados abajo.
+- **Franjas de cine**: en las cinemáticas (cualquier diálogo, la cabalgata y el final) la imagen se achica con dos franjas negras, arriba y abajo, que entran y salen en 0,35 s. Al volver a jugar, desaparecen.
+- Los diálogos originales de Jades se pulieron el 2026-12-15 a pedido suyo (más prolijos, partidos en líneas cortas y con algunos remates agregados); los de abajo son los vigentes.
 - **Acciones**: base (moverse, saltar, interactuar) → cargar ingredientes (nivel 2) → montar a Bruce (fin del nivel 2) → toallazo (nivel 3).
 - Física: velocidad 230 px/s, salto de ~108 px de alto y ~155 px de largo, con margen para saltar tarde (0,1 s) y salto anticipado (0,12 s).
 
@@ -61,9 +63,10 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
 ### 5.2 Intro (texto sobre negro)
 
 1. «Bienvenidos a nuestra historia.»
-2. «Hoy les voy a contar de la mujer más importante de este mundo: la Reina Peluchita.»
-3. «Es compacta, abrazable y corre como misil. Y no hay nada que no haría por ella.»
-4. «Así que acompáñenme en mis travesías, coloreadas con una pequeña pizca, apenas notable, de exageración.»
+2. «Hoy les voy a contar sobre la mujer más importante del mundo: la Reina Peluchita.»
+3. «Es compacta, abrazable y corre como un misil.»
+4. «No hay nada que yo no haría por ella. Nada. Ya lo van a comprobar.»
+5. «Así que acompáñenme en mis travesías, contadas con una pizca, apenas perceptible, de exageración.»
 
 ### 5.3 Nivel 1 — La obra
 
@@ -72,39 +75,43 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
 - Puntos de control: inicio, 830, 2030, 2670 y 3720.
 - Sir Jad lleva las botas en la mano.
 - Diálogos:
-  - Inicio: «Hoy tengo que entregarle botas de obra antes de que se lastime sus pies talle XXS.»
-  - Mitad (x > 2110): «Se preguntarán por qué hago estas cosas, estas tareas hercúleas... pero les aseguro que todo tiene una explicación lógica y razonable. Pronto verán.»
+  - Inicio: «Primera misión del día: llevarle sus botas de obra a la Reina.» / «Y rápido, antes de que se lastime esos piecitos talle XXS.»
+  - Mitad (x > 2110): «Se preguntarán por qué hago estas cosas. Estas tareas herculeanas.» / «Les aseguro que todo tiene una explicación lógica y razonable. Pronto verán.»
   - Final, al interactuar con la reina (x = 4150):
     - Reina: «¡Gracias, Jadi! Te ganaste el título de honor: Chanturria.» (aparece el cartel «Título de honor obtenido: Chanturria»)
-    - Reina: «Me voy a correr, hablamos después.»
+    - Jad: «Chanturria... Esto va directo al currículum.»
+    - Reina: «¡Me voy a correr! Hablamos después.»
     - La reina sale disparada hacia la derecha levantando polvo.
-    - Jad: «Bueno, no me dio el tiempo a mostrarles, pero les aseguro que hay una razón que compensa cualquier peligro y riesgo. Ahora, cuando la alcance, verán.»
-    - Jad: «Una reina peluchita promedio corre a 45 km/h, así que voy a precisar ayuda.»
+    - Jad: «Bueno... no me dio el tiempo de mostrarles la explicación.»
+    - Jad: «Pero les aseguro que hay una razón que compensa cualquier peligro y cualquier riesgo. Cuando la alcance, verán.»
+    - Jad: «Un detalle: una reina peluchita promedio corre a 45 km/h.»
+    - Jad: «Voy a precisar ayuda. Ayuda con cuatro patas.»
 
 ### 5.4 Nivel 2 — La ofrenda
 
 - Mapa de 3200 px: cocina gigante con estantes; a la derecha se oscurece hacia el inframundo, donde está el portal.
-- Inicio: «Para lo que necesitamos, el paso 1 es conseguir comida. Mucha comida.»
+- Inicio: «Para lo que tengo en mente, el paso 1 es conseguir comida. Mucha comida.» / «Las recetas están anotadas arriba a la derecha. ¿Qué puede salir mal?»
 - 12 ingredientes repartidos por el piso y los estantes. Se agarran con E, hasta 3 a la vez. Q suelta el último.
 - **Hornito** en el centro (x = 1200): con 3 ingredientes en mano, E cocina.
   - Si coinciden con una receta pendiente: sale la comida.
-  - Si no: sale una torta de barro, Jad dice «No era así la receta... hay que buscar los ingredientes de nuevo.» y los ingredientes vuelven a su lugar.
+  - Si no: sale una torta de barro, Jad dice «Torta de barro. No, no era así la receta... A buscar los ingredientes de nuevo.» y los ingredientes vuelven a su lugar.
 - Recetas (el panel muestra solo el nombre; los ingredientes hay que acordárselos):
   - Tiramisú: café, mascarpone, plantillas.
   - Cheesecake: frutilla, queso crema, galletas.
   - Nachos: nachos, carne, guacamole.
   - Carbonara: pasta, huevo, parmesano.
 - Peligros: 3 hornallas que largan fuego de a ratos.
-- Con las 4 comidas: «Con esto alcanza para la ofrenda. Al portal del inframundo.» (línea agregada para guiar).
+- Con las 4 comidas: «Cuatro platos. Con esto alcanza para la ofrenda.» / «Al portal del inframundo. Un martes cualquiera.» (agregada para guiar).
 - **Portal** (x = 3070): con las 4 comidas, E hace la ofrenda. Las comidas vuelan al portal, tiembla todo y sale Bruce.
-  - Jad: «Con una ofrenda de comida invoco al guardián del inframundo: ¡el Cancerbero!» (agregada)
+  - Jad: «Con esta ofrenda de comida invoco al guardián del inframundo...» / «¡El Cancerbero!» (agregadas)
   - Bruce: «¡GUAU!»
+  - Jad: «En los libros tenía tres cabezas. Igual impone respeto.» (agregada)
 - **Jefe: Bruce, el Cancerbero**. Arena de una pantalla con un estante para refugiarse.
   - Amaga (se sacude, con «!») y embiste de pared a pared. Tocarlo embistiendo saca una vida; se esquiva saltando.
   - 3 rondas: 2, 3 y 4 embestidas, cada vez más rápidas (380, 440 y 500 px/s).
   - Después de cada ronda queda cansado 4,5 s: acercarse y E para acariciarlo. Si no se llega, repite la ronda.
   - Con 3 caricias se vuelve amigo y montura.
-- Jad: «Adiestrar al cancerbero no es nada en comparación a la recompensa que me espera. Y con él puedo alcanzar a la reina.» Se sube y salen corriendo.
+- Jad: «Adiestrar al Cancerbero no es nada en comparación con la recompensa que me espera.» / «Y con él sí puedo alcanzar a la Reina. ¡Arre, Bruce!» Se sube y salen corriendo.
 
 ### 5.5 Cabalgata (transición)
 
@@ -115,15 +122,16 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
 - Mapa de 2180 px, de noche: patio a la izquierda (lucecitas, árbol, farol), monoambiente en el medio (sillón gris, cajas, cocinita, cama) y a la derecha la puerta del baño, alias **Cuarto de Trono**.
 - Bruce entra, se sube al sillón y se duerme hecho un bollito.
 - 10 invitados: 4 en el patio y 6 adentro, paseando y hablando.
-- Inicio: «Logramos llegar al castillo de la reina a tiempo. Vamos al cuarto de trono.»
+- Inicio: «Llegamos al castillo de la Reina justo a tiempo. Gracias, Bruce.» / «Hay... bastante gente. Vamos al cuarto de trono.»
 - Puerta, primera vez:
-  - Reina: «Jadi, necesito que eches a todos para tener paz.»
-  - Reina: «Con esto deberías poder bien.» → entrega la toalla. Cartel «Nueva acción: ¡Toallazo!».
+  - Reina: «Jadi, necesito que eches a todos para tener un poco de paz.»
+  - Reina: «Tomá. Con esto deberías poder.»
+  - Jad: «Una toalla. Perfecto. Domé a un cancerbero a puras caricias; esto es un lujo.» → recibe la toalla. Cartel «Nueva acción: ¡Toallazo!».
 - Toallazo: alcance de 88 px hacia donde se apunta, 0,38 s entre golpes. Cada invitado golpeado sale volando con un «¡PAF!» y una despedida.
 - Puerta con invitados todavía: «Todavía escucho gente, Jadi.» (agregada)
-- Casa vacía, puerta: «Porfi, vos esperame en el patio, amor.»
+- Casa vacía, puerta: «Ahh... qué silencio hermoso.» / «Porfi, vos esperame en el patio, amor.»
 - Al llegar al patio: **jefe Mosquito Gigante** (8 de vida).
-  - Jad: «Les juro que todo esto es por una buena causa...»
+  - Jad: «Les juro que todo esto es por una buena causa...» / «¿Y ese zumbido?»
   - Sobrevuela, apunta 0,8 s (línea roja) y se tira en picada. La picada saca una vida.
   - Queda clavado en el piso 1,8 s: ahí se le pega (hasta 2 toallazos por vez). También se le puede pegar en el aire si se llega.
   - Al llegar a 0 sale volando al cielo.
@@ -131,8 +139,8 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
 
 ### 5.7 Final
 
-Vista de la cama: se tapan, ella se abraza sobre él y le da un besito. Bruce duerme a los pies.
-Jad: «Yo les dije que valía la pena.» → «Fin / The End» con lluvia de corazones.
+Vista de la cama, con franjas de cine: se tapan, ella se arrima, le pasa el brazo por arriba (el brazo se ve entero sobre el pecho de él, con la manga lila del pijama) y le da un besito en el cachete, con «¡muac!» y un corazón. Sir Jad sonríe con los ojos cerrados y **no** se ruboriza. Bruce duerme a los pies.
+Jad: «Esto. Todo era por esto.» / «Yo les dije que valía la pena.» → se van las franjas y aparece «Fin / The End» con lluvia de corazones.
 
 ## 6. Atajos para probar
 

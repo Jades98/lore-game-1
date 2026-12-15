@@ -25,7 +25,7 @@ J.nivel1 = (op = {}) => {
   const reina = { x: 4150, vx: 0, fase: 0 };
   let escombros = [];
 
-  if (control === 40) J.dialogo.decir(['Hoy tengo que entregarle botas de obra antes de que se lastime sus pies talle XXS.']);
+  if (control === 40) J.dialogo.decir(['Primera misión del día: llevarle sus botas de obra a la Reina.', 'Y rápido, antes de que se lastime esos piecitos talle XXS.']);
 
   function entregar() {
     entregado = true;
@@ -33,7 +33,8 @@ J.nivel1 = (op = {}) => {
     J.audio.sfx('agarrar');
     J.dialogo.decir([
       { q: 'reina', t: '¡Gracias, Jadi! Te ganaste el título de honor: Chanturria.', al: () => { J.cartel('Título de honor obtenido', '«Chanturria»'); J.audio.sfx('fanfarria'); } },
-      { q: 'reina', t: 'Me voy a correr, hablamos después.' },
+      'Chanturria... Esto va directo al currículum.',
+      { q: 'reina', t: '¡Me voy a correr! Hablamos después.' },
     ], () => { huida = 1; J.audio.sfx('zum'); });
   }
 
@@ -131,8 +132,10 @@ J.nivel1 = (op = {}) => {
         if (reina.x > cam.x + J.W + 200) {
           huida = 2;
           J.dialogo.decir([
-            'Bueno, no me dio el tiempo a mostrarles, pero les aseguro que hay una razón que compensa cualquier peligro y riesgo. Ahora, cuando la alcance, verán.',
-            'Una reina peluchita promedio corre a 45 km/h, así que voy a precisar ayuda.',
+            'Bueno... no me dio el tiempo de mostrarles la explicación.',
+            'Pero les aseguro que hay una razón que compensa cualquier peligro y cualquier riesgo. Cuando la alcance, verán.',
+            'Un detalle: una reina peluchita promedio corre a 45 km/h.',
+            'Voy a precisar ayuda. Ayuda con cuatro patas.',
           ], () => J.irA(() => J.tarjeta(2)));
         }
         return;
@@ -163,7 +166,7 @@ J.nivel1 = (op = {}) => {
       if (J.vidas <= 0) return J.irA(() => J.finDeVidas(() => J.nivel1({ control })));
       if (!medio && p.x > 2110 && p.enSuelo) {
         medio = true;
-        J.dialogo.decir(['Se preguntarán por qué hago estas cosas, estas tareas hercúleas... pero les aseguro que todo tiene una explicación lógica y razonable. Pronto verán.']);
+        J.dialogo.decir(['Se preguntarán por qué hago estas cosas. Estas tareas herculeanas.', 'Les aseguro que todo tiene una explicación lógica y razonable. Pronto verán.']);
       }
       if (Math.abs(p.x + 12 - reina.x) < 75 && p.enSuelo && J.input.interactuar()) entregar();
       J.seguir(cam, p.x + 12, ANCHO, dt);

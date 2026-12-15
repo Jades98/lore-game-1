@@ -299,7 +299,8 @@
     ojo(c, 1.4, -0.4, o, 1, '#6b3d22', -1); ojo(c, 10.2, -0.4, o, 0.86, '#6b3d22', 1);
     linea(c, [-1.6, -7.6, 3.6, -8.4], PELO_R_OSC, 1.3); linea(c, [8.4, -8.4, 12.8, -7.6], PELO_R_OSC, 1.3);   // cejas
     rubor(c, -3.6, 5.2, '#ee7f97'); rubor(c, 11.2, 5.2, '#ee7f97', 2);
-    boca(c, 6.4, 6.8, o, true, '#b0405a');
+    if (o.boca === 'beso') parte(c, '#e0566f', fE(13.6, 5.6, 1.7, 2.5), 0.9);                  // piquito, en el borde de la cara
+    else boca(c, 6.4, 6.8, o, true, '#b0405a');
     linea(c, [7.2, 1, 8.5, 3.3, 7, 3.7], PIEL_R_S, 1.1);                                       // nariz
     c.strokeStyle = '#aab2c4'; c.lineWidth = 0.7; c.beginPath(); c.arc(8.6, 3.9, 0.9, -0.9, 2.4); c.stroke();   // aro
     parte(c, PELO_R, lejosR); parte(c, PELO_R, cercaR);

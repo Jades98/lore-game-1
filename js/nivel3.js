@@ -6,8 +6,8 @@ J.nivel3 = (op = {}) => {
   J.vidas = 3;
 
   const solidos = [{ x: -200, y: S, w: ANCHO + 400, h: 200 }];
-  const FRASES = ['bla, bla, bla', 'jajaja', '¿hay hielo?', '¿y la torta?', 'qué linda casa', '¿quién trajo fernet?', 'yo me quedo un rato más'];
-  const DESPEDIDAS = ['¡Ya me iba!', '¡Gracias por todo!', '¡Chau, chau!', '¡Rica la torta!', '¡Nos vemooos!'];
+  const FRASES = ['bla, bla, bla', 'jajaja', '¿hay hielo?', '¿y la torta?', '¡qué linda casa!', '¿quién trajo fernet?', 'yo me quedo un ratito más', '¿el baño está ocupado?'];
+  const DESPEDIDAS = ['¡Ya me iba!', '¡Gracias por todo!', '¡Chau, chau!', '¡Riquísima la torta!', '¡Nos vemooos!', '¡Me llevo un táper!'];
 
   // llegada → echar → vacia → alPatio → jefe → victoria → reina
   let fase = op.jefe ? 'alPatio' : 'llegada', t = 0, tf = 0, toallaVuelo = 0;
@@ -22,7 +22,7 @@ J.nivel3 = (op = {}) => {
   const reina = { x: -50, fase: 0 };
   const quedan = () => invitados.filter(g => g.estado === 'pasea').length;
 
-  if (!op.jefe) J.dialogo.decir(['Logramos llegar al castillo de la reina a tiempo. Vamos al cuarto de trono.']);
+  if (!op.jefe) J.dialogo.decir(['Llegamos al castillo de la Reina justo a tiempo. Gracias, Bruce.', 'Hay... bastante gente. Vamos al cuarto de trono.']);
 
   function distSegmento(px, py, ax, ay, bx, by) {
     const dx = bx - ax, dy = by - ay, k = J.limitar(((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy), 0, 1);
@@ -54,13 +54,13 @@ J.nivel3 = (op = {}) => {
   function puerta() {
     const R_ = t => ({ q: 'reina', t });
     if (fase === 'llegada') {
-      J.dialogo.decir([R_('Jadi, necesito que eches a todos para tener paz.'), R_('Con esto deberías poder bien.')], () => {
+      J.dialogo.decir([R_('Jadi, necesito que eches a todos para tener un poco de paz.'), R_('Tomá. Con esto deberías poder.'), 'Una toalla. Perfecto. Domé a un cancerbero a puras caricias; esto es un lujo.'], () => {
         fase = 'echar'; p.toalla = true; toallaVuelo = 0.8;
         J.audio.sfx('fanfarria');
         J.cartel('Nueva acción: ¡Toallazo!', 'Click para chicotear la toalla hacia donde apuntes (o tecla F)', 7);
       });
     } else if (fase === 'echar') J.dialogo.decir([R_('Todavía escucho gente, Jadi.')]);
-    else if (fase === 'vacia') J.dialogo.decir([R_('Porfi, vos esperame en el patio, amor.')], () => { fase = 'alPatio'; });
+    else if (fase === 'vacia') J.dialogo.decir([R_('Ahh... qué silencio hermoso.'), R_('Porfi, vos esperame en el patio, amor.')], () => { fase = 'alPatio'; });
     else if (fase === 'alPatio') J.dialogo.decir([R_('En el patio, amor. Ya voy.')]);
   }
 
@@ -257,7 +257,7 @@ J.nivel3 = (op = {}) => {
 
       if (fase === 'alPatio' && cx < 640) {
         fase = 'jefe'; m.estado = 'entra'; m.x = 480; m.y = -120;
-        J.dialogo.decir(['Les juro que todo esto es por una buena causa...'], () => J.cartel('Mosquito Gigante', 'Esquivá la picada y dale con la toalla cuando quede clavado', 6));
+        J.dialogo.decir(['Les juro que todo esto es por una buena causa...', '¿Y ese zumbido?'], () => J.cartel('Mosquito Gigante', 'Esquivá la picada y dale con la toalla cuando quede clavado', 6));
       }
       if (fase === 'jefe') {
         actualizarMosquito(dt);
