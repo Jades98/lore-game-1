@@ -58,13 +58,13 @@ J.nivel3 = (op = {}) => {
   function puerta() {
     const R_ = t => ({ q: 'reina', t });
     if (fase === 'llegada') {
-      J.dialogo.decir([R_('Jadi, amor... ¿me hacés un favorcito?'), R_('Necesito que eches a todos, porfi. Quiero un poquito de paz y privacidad.'), R_('Tomá, usá esto. Es la toalla buena, eh. No me la arruines.'), 'Una toalla. Perfecto. Domé a un cancerbero a puras caricias; esto es un lujo.'], () => {
+      J.dialogo.decir([R_('Jadi, amor... perdón que te moleste. ¿Me hacés un favorcito?'), R_('Necesito que eches a todos, porfi. Quiero un poquito de paz y privacidad.'), R_('Tomá, usá esto. Es la toalla buena, eh. No me la arruines.'), 'Una toalla. Contra diez invitados. Bueno.'], () => {
         fase = 'echar'; p.toalla = true; toallaVuelo = 0.8;
         J.audio.sfx('fanfarria');
         J.cartel('Nueva acción: ¡Toallazo!', 'Click para chicotear la toalla hacia donde apuntes (o tecla F)', 7);
       });
     } else if (fase === 'echar') J.dialogo.decir([R_('Gordi... todavía escucho gente. ¿Los estás echando o te quedaste charlando?')]);
-    else if (fase === 'vacia') J.dialogo.decir([R_('¡Ay, gracias, gordi!'), R_('Pero... «todos» te incluye a vos, eh.'), R_('Andá al patio y esperame ahí, porfi. Ya voy.'), 'Ah. Yo también. Entendido.'], () => { fase = 'alPatio'; });
+    else if (fase === 'vacia') J.dialogo.decir([R_('¡Ay, gracias, gordi! Perdón por el lío.'), R_('Pero... «todos» te incluye a vos, eh.'), R_('Andá al patio y esperame ahí, porfi. Ya voy.'), 'Ah. Yo también. Entendido.'], () => { fase = 'alPatio'; });
     else if (fase === 'alPatio') J.dialogo.decir([R_('Al patio, gordi, porfi. Ya voy, ya voy.')]);
   }
 
