@@ -3,7 +3,7 @@
 (() => {
   const D = J.dibujos, R = J.rect;
   const TITULO = ['El desafío', 'de la Reina Peluchita'];
-  const SUBTITULO = 'Una historia real (con una pequeña pizca de exageración)';
+  const SUBTITULO = 'Una historia basada en hechos reales';
   const NIVELES = {
     1: ['Nivel 1', 'La obra', () => J.nivel1()],
     2: ['Nivel 2', 'La ofrenda', () => J.nivel2()],
