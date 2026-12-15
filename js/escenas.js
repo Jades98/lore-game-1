@@ -147,7 +147,7 @@
           paso = 1; J.audio.sfx('corazon'); J.fx.corazones(K[0] + 8, K[1] - 34, 10);
           J.fx.texto(K[0] + 6, K[1] - 62, '¡muac!', { tam: 20, color: '#ff8fa5', vida: 1.6 });
         }
-        if (paso === 1 && t > 5.2) { paso = 2; J.dialogo.decir(['Esto. Todo era por esto.', 'Yo les dije que valía la pena.'], () => { paso = 3; J.audio.sfx('final'); }); }
+        if (paso === 1 && t > 5.2) { paso = 2; J.dialogo.decir(['¿Qué les dije?', 'Valió cada minuto.'], () => { paso = 3; J.audio.sfx('final'); }); }
         if (paso === 3) {
           tfin += dt;
           if (Math.random() < dt * 5) J.fx.emitir({ x: J.azar(0, J.W), y: -10, vy: J.azar(40, 90), vida: 8, tipo: 'corazon', tam: J.azar(5, 10), color: '#ff7a96' });

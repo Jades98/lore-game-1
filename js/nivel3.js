@@ -6,7 +6,7 @@ J.nivel3 = (op = {}) => {
   J.vidas = 3;
 
   const solidos = [{ x: -200, y: S, w: ANCHO + 400, h: 200 }];
-  const FRASES = ['bla, bla, bla', 'jajaja', '¿hay hielo?', '¿y la torta?', '¡qué linda casa!', '¿quién trajo fernet?', 'yo me quedo un ratito más', '¿el baño está ocupado?'];
+  const FRASES = ['bla, bla, bla', 'jajaja', '¿hay hielo?', '¿y la torta?', '¡qué linda casa!', '¿quién trajo fernet?', 'yo me quedo un ratito más'];
   const DESPEDIDAS = ['¡Ya me iba!', '¡Gracias por todo!', '¡Chau, chau!', '¡Riquísima la torta!', '¡Nos vemooos!', '¡Me llevo un táper!'];
 
   // llegada → echar → vacia → alPatio → jefe → victoria → reina
@@ -18,7 +18,9 @@ J.nivel3 = (op = {}) => {
   const invitados = op.jefe ? [] : [230, 400, 580, 760, 1010, 1250, 1400, 1620, 1790, 1930].map((x, n) => ({
     x, y: S, n, casa: x, destino: x, mira: n % 2 ? 1 : -1, fase: 0, espera: J.azar(0.5, 2.5), estado: 'pasea', vx: 0, vy: 0, rot: 0, frase: null, tfrase: 0,
   }));
-  const m = { x: 480, y: -120, hp: 8, estado: 'oculto', tt: 0, tm: 0, obj: null, golpes: 0, flash: 0, rot: 0, vx: 0, vy: 0, mira: 1 };
+  const VIDA_M = 10;
+  const m = { x: 480, y: -120, hp: VIDA_M, estado: 'oculto', tt: 0, tm: 0, obj: null, golpes: 0, flash: 0, rot: 0, vx: 0, vy: 0, mira: 1, barrida: false, vuelta: false };
+  const RASANTE = S - 30;   // altura de la embestida de costado: hay que saltarla
   const reina = { x: -50, fase: 0 };
   const quedan = () => invitados.filter(g => g.estado === 'pasea').length;
 
@@ -42,11 +44,12 @@ J.nivel3 = (op = {}) => {
       J.fx.rafaga(g.x, g.y - 30, 6, { tipo: 'estrella', color: '#fff', tam: 5, vida: 0.5 });
       if (!quedan()) { fase = 'vacia'; J.audio.sfx('fanfarria'); J.cartel('¡Casa vacía!', 'Volvé a la puerta del cuarto de trono'); }
     }
-    if (['vuela', 'apunta', 'pica', 'clavado'].includes(m.estado) && m.flash <= 0 && distSegmento(m.x, m.y, ax, ay, bx, by) < 44) {
+    if (['vuela', 'baja', 'apunta', 'pica', 'clavado'].includes(m.estado) && m.flash <= 0 && distSegmento(m.x, m.y, ax, ay, bx, by) < 44) {
       m.hp--; m.flash = 0.3; m.golpes++;
       J.audio.sfx('golpe'); J.sacudir(4, 0.15);
       J.fx.texto(m.x, m.y - 40, '¡PAF!', { tam: 24, color: '#ffd95a' });
       J.fx.rafaga(m.x, m.y, 8, { tipo: 'estrella', color: '#fff', tam: 6, vida: 0.5 });
+      if (m.hp === VIDA_M / 2) J.fx.texto(m.x, m.y - 70, '¡Se enojó!', { tam: 18, color: '#ff6b5a', vida: 1.6 });
       if (m.hp <= 0) { m.estado = 'derrotado'; m.vx = p.mira * 380; m.vy = -760; J.audio.sfx('zum'); }
     }
   }
@@ -54,14 +57,14 @@ J.nivel3 = (op = {}) => {
   function puerta() {
     const R_ = t => ({ q: 'reina', t });
     if (fase === 'llegada') {
-      J.dialogo.decir([R_('Jadi, necesito que eches a todos para tener un poco de paz.'), R_('Tomá. Con esto deberías poder.'), 'Una toalla. Perfecto. Domé a un cancerbero a puras caricias; esto es un lujo.'], () => {
+      J.dialogo.decir([R_('Jadi, necesito que eches a todos para tener paz y privacidad.'), R_('Tomá. Con esto deberías poder.'), 'Una toalla. Perfecto. Domé a un cancerbero a puras caricias; esto es un lujo.'], () => {
         fase = 'echar'; p.toalla = true; toallaVuelo = 0.8;
         J.audio.sfx('fanfarria');
         J.cartel('Nueva acción: ¡Toallazo!', 'Click para chicotear la toalla hacia donde apuntes (o tecla F)', 7);
       });
     } else if (fase === 'echar') J.dialogo.decir([R_('Todavía escucho gente, Jadi.')]);
-    else if (fase === 'vacia') J.dialogo.decir([R_('Ahh... qué silencio hermoso.'), R_('Porfi, vos esperame en el patio, amor.')], () => { fase = 'alPatio'; });
-    else if (fase === 'alPatio') J.dialogo.decir([R_('En el patio, amor. Ya voy.')]);
+    else if (fase === 'vacia') J.dialogo.decir([R_('Gracias, gordi.'), R_('Pero «todos» te incluye a vos. Andá al patio y esperame ahí.'), 'Ah. Yo también. Entendido.'], () => { fase = 'alPatio'; });
+    else if (fase === 'alPatio') J.dialogo.decir([R_('Al patio, gordi. Ya voy.')]);
   }
 
   function actualizarInvitados(dt) {
@@ -87,25 +90,42 @@ J.nivel3 = (op = {}) => {
     const px = p.x + 12;
     m.tt -= dt; m.tm += dt; m.flash = Math.max(0, m.flash - dt);
     if (m.estado === 'entra') {
-      m.y += (150 - m.y) * Math.min(1, dt * 2.5);
-      if (m.y > 140) { m.estado = 'vuela'; m.tt = 2.2; }
+      m.y += (232 - m.y) * Math.min(1, dt * 2.5);        // baja hasta quedar a la vista, por debajo del cuadro de diálogo
+      if (m.y > 218) {                                   // ya se lo ve: recién ahí Sir Jad lo comenta
+        m.estado = 'presenta';
+        J.dialogo.decir(['Un mosquito gigante. Ya sé, ya sé: parece demasiado.', 'Pero van a ver que vale la pena.'], () => {
+          m.estado = 'vuela'; m.tt = 1.6;
+          J.cartel('Mosquito Gigante', 'Esquivá las picadas, saltá las embestidas y dale con la toalla cuando quede clavado', 7);
+        });
+      }
     } else if (m.estado === 'vuela') {
       const tx = J.limitar(px + Math.sin(m.tm * 1.1) * 220, 70, 880), ty = 150 + Math.sin(m.tm * 2.7) * 35;
       m.x += (tx - m.x) * Math.min(1, dt * 2.2); m.y += (ty - m.y) * Math.min(1, dt * 3);
       m.mira = px > m.x ? 1 : -1; m.rot = 0;
-      if (m.tt <= 0) { m.estado = 'apunta'; m.tt = 0.8; m.obj = { x: J.limitar(px, 50, 900), y: S - 34 }; }
+      if (m.tt <= 0) {
+        m.barrida = Math.random() < (m.barrida ? 0.3 : 0.65);          // alterna, sin ser del todo previsible
+        if (m.barrida) { m.estado = 'baja'; m.obj = { x: px > 480 ? 60 : 900, y: RASANTE }; }   // baja al costado más lejano
+        else { m.estado = 'apunta'; m.tt = m.hp <= VIDA_M / 2 ? 0.36 : 0.45; m.obj = { x: J.limitar(px, 50, 900), y: S - 34 }; }
+      }
+    } else if (m.estado === 'baja') {
+      const dx = m.obj.x - m.x, dy = m.obj.y - m.y, dist = Math.hypot(dx, dy), avance = 560 * dt;
+      m.mira = m.obj.x < 480 ? 1 : -1; m.rot = 0;
+      if (dist <= avance) { m.x = m.obj.x; m.y = m.obj.y; m.estado = 'apunta'; m.tt = 0.5; m.obj = { x: m.x < 480 ? 900 : 60, y: RASANTE }; }
+      else { m.x += dx / dist * avance; m.y += dy / dist * avance; }
     } else if (m.estado === 'apunta') {
-      m.mira = m.obj.x > m.x ? 1 : -1; m.rot = m.mira * 0.5;
+      m.mira = m.obj.x > m.x ? 1 : -1; m.rot = m.mira * (m.barrida ? -0.27 : 0.5);
       if (m.tt <= 0) { m.estado = 'pica'; J.audio.sfx('zum'); }
     } else if (m.estado === 'pica') {
-      const dx = m.obj.x - m.x, dy = m.obj.y - m.y, dist = Math.hypot(dx, dy), avance = 660 * dt;
-      if (dist <= avance) {
-        m.x = m.obj.x; m.y = m.obj.y; m.estado = 'clavado'; m.tt = 1.8; m.golpes = 0;
+      const dx = m.obj.x - m.x, dy = m.obj.y - m.y, dist = Math.hypot(dx, dy), avance = 760 * dt;
+      if (dist <= avance && m.barrida && !m.vuelta && m.hp <= VIDA_M / 2) {      // enojado: la embestida es de ida y vuelta
+        m.x = m.obj.x; m.vuelta = true; m.estado = 'apunta'; m.tt = 0.35; m.obj = { x: m.x < 480 ? 900 : 60, y: RASANTE };
+      } else if (dist <= avance) {
+        m.x = m.obj.x; m.y = m.obj.y; m.estado = 'clavado'; m.tt = 1.5; m.golpes = 0; m.vuelta = false;
         J.sacudir(5, 0.2); J.fx.rafaga(m.x, S - 4, 8, { color: '#6b8f5a', tam: 5, vida: 0.5 });
       } else { m.x += dx / dist * avance; m.y += dy / dist * avance; }
       if (J.solapan(p, { x: m.x - 30, y: m.y - 22, w: 60, h: 44 })) J.herir(p, m.x);
     } else if (m.estado === 'clavado') {
-      if (m.tt <= 0 || m.golpes >= 2) { m.estado = 'vuela'; m.tt = 2; }
+      if (m.tt <= 0 || m.golpes >= 2) { m.estado = 'vuela'; m.tt = 1.5; }
     } else if (m.estado === 'derrotado') {
       m.x += m.vx * dt; m.y += m.vy * dt; m.rot += dt * 16;
       if (m.y < -160) {
@@ -257,7 +277,7 @@ J.nivel3 = (op = {}) => {
 
       if (fase === 'alPatio' && cx < 640) {
         fase = 'jefe'; m.estado = 'entra'; m.x = 480; m.y = -120;
-        J.dialogo.decir(['Les juro que todo esto es por una buena causa...', '¿Y ese zumbido?'], () => J.cartel('Mosquito Gigante', 'Esquivá la picada y dale con la toalla cuando quede clavado', 6));
+        J.dialogo.decir(['¿Y ese zumbido?']);
       }
       if (fase === 'jefe') {
         actualizarMosquito(dt);
@@ -300,10 +320,11 @@ J.nivel3 = (op = {}) => {
         if (m.estado === 'apunta') {
           c.strokeStyle = 'rgba(255,70,70,.8)'; c.lineWidth = 2; c.setLineDash([8, 8]);
           c.beginPath(); c.moveTo(m.x, m.y); c.lineTo(m.obj.x, m.obj.y); c.stroke(); c.setLineDash([]);
-          D.elip(c, m.obj.x, S, 26, 6, 'rgba(255,70,70,.35)');
+          if (m.barrida) { c.fillStyle = 'rgba(255,70,70,.22)'; c.fillRect(Math.min(m.x, m.obj.x), RASANTE - 22, Math.abs(m.obj.x - m.x), 44); }
+          else D.elip(c, m.obj.x, S, 26, 6, 'rgba(255,70,70,.35)');
         }
         const clavado = m.estado === 'clavado' || m.estado === 'pica';
-        D.mosquito(c, m.x + (m.estado === 'apunta' ? Math.sin(t * 60) * 2 : 0), m.y, { mira: m.mira, rot: clavado ? m.mira * 0.75 : m.rot, flash: m.flash > 0, quieto: m.estado === 'clavado' });
+        D.mosquito(c, m.x + (m.estado === 'apunta' ? Math.sin(t * 60) * 2 : 0), m.y, { mira: m.mira, rot: m.estado === 'pica' && m.barrida ? m.mira * -0.27 : clavado ? m.mira * 0.75 : m.rot, flash: m.flash > 0, quieto: m.estado === 'clavado' });
       }
       J.fx.dibujar(c);
       c.restore();
@@ -315,7 +336,7 @@ J.nivel3 = (op = {}) => {
       if (fase === 'jefe' && m.estado !== 'oculto') {
         J.texto(c, 'Mosquito Gigante', J.W / 2, 22, { tam: 15, negrita: true, borde: 'rgba(20,14,32,.9)' });
         R(c, J.W / 2 - 122, 34, 244, 16, 8, 'rgba(20,14,32,.85)');
-        if (m.hp > 0) R(c, J.W / 2 - 120, 36, 240 * m.hp / 8, 12, 6, '#e23b3b');
+        if (m.hp > 0) R(c, J.W / 2 - 120, 36, 240 * m.hp / VIDA_M, 12, 6, '#e23b3b');
       }
     },
   };

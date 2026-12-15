@@ -53,7 +53,7 @@ J.nivel2 = (op = {}) => {
       J.audio.sfx('fanfarria');
       J.fx.rafaga(HORNO, S - 110, 16, { tipo: 'estrella', color: '#ffd95a', tam: 7, vida: 0.9 });
       J.cartel(`¡${r.nombre}!`, `${hechas.length} de 4 comidas listas`);
-      if (hechas.length === 4) J.dialogo.decir(['Cuatro platos. Con esto alcanza para la ofrenda.', 'Al portal del inframundo. Un martes cualquiera.']);
+      if (hechas.length === 4) J.dialogo.decir(['Tiramisú, cheesecake, nachos y carbonara: todas comidas que hicimos con la Reina.', 'Sin ella ayudando no se siente igual.', 'En fin. Con esto alcanza para la ofrenda: al portal del inframundo.']);
     } else {
       barro = 3; J.audio.sfx('error');
       J.dialogo.decir(['Torta de barro. No, no era así la receta... A buscar los ingredientes de nuevo.']);
@@ -88,7 +88,7 @@ J.nivel2 = (op = {}) => {
       if (b.caricias < 3) { b.ronda++; b.cargas = 0; b.estado = 'amaga'; b.tt = 1.8; return; }
       b.estado = 'amigo'; fase = 'amigo';
       J.audio.sfx('fanfarria'); J.cartel('¡Bruce es tu amigo!', 'Y tu montura');
-      J.dialogo.decir(['Adiestrar al Cancerbero no es nada en comparación con la recompensa que me espera.', 'Y con él sí puedo alcanzar a la Reina. ¡Arre, Bruce!'], () => { fase = 'montar'; b.mira = 1; J.audio.sfx('ladrido'); });
+      J.dialogo.decir(['Adiestrar al guardián del inframundo. Sí, ya sé: parece demasiado.', 'Pero van a ver que vale la pena.', 'Y con él sí puedo alcanzar a la Reina. ¡Arre, Bruce!'], () => { fase = 'montar'; b.mira = 1; J.audio.sfx('ladrido'); });
     }
   }
 

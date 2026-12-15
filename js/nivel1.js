@@ -132,8 +132,8 @@ J.nivel1 = (op = {}) => {
         if (reina.x > cam.x + J.W + 200) {
           huida = 2;
           J.dialogo.decir([
-            'Bueno... no me dio el tiempo de mostrarles la explicación.',
-            'Pero les aseguro que hay una razón que compensa cualquier peligro y cualquier riesgo. Cuando la alcance, verán.',
+            'Sí: crucé una obra entera esquivando ladrillos y ella se fue corriendo.',
+            'Pero van a ver que vale la pena.',
             'Un detalle: una reina peluchita promedio corre a 45 km/h.',
             'Voy a precisar ayuda. Ayuda con cuatro patas.',
           ], () => J.irA(() => J.tarjeta(2)));
@@ -166,7 +166,7 @@ J.nivel1 = (op = {}) => {
       if (J.vidas <= 0) return J.irA(() => J.finDeVidas(() => J.nivel1({ control })));
       if (!medio && p.x > 2110 && p.enSuelo) {
         medio = true;
-        J.dialogo.decir(['Se preguntarán por qué hago estas cosas. Estas tareas herculeanas.', 'Les aseguro que todo tiene una explicación lógica y razonable. Pronto verán.']);
+        J.dialogo.decir(['Sé que parece que estoy haciendo demasiado. Tareas herculeanas, dirán algunos.', 'Pero van a ver que vale la pena.']);
       }
       if (Math.abs(p.x + 12 - reina.x) < 75 && p.enSuelo && J.input.interactuar()) entregar();
       J.seguir(cam, p.x + 12, ANCHO, dt);

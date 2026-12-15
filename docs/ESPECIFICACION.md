@@ -48,6 +48,7 @@ La tecla F existe porque muchas laptops bloquean el touchpad mientras se usa el 
 - **Monólogo interno**: los pensamientos de Sir Jad salen en cursiva con la etiqueta «pensando». Los diálogos pausan el juego.
 - El cuadro de diálogo va arriba de la pantalla, para no tapar a los personajes, que están parados abajo.
 - **Franjas de cine**: en las cinemáticas (cualquier diálogo, la cabalgata y el final) la imagen se achica con dos franjas negras, arriba y abajo, que entran y salen en 0,35 s. Al volver a jugar, desaparecen.
+- **Muletilla**: cada vez que Sir Jad comenta lo que está haciendo, reconoce que parece demasiado y cierra siempre con la misma frase, «Pero van a ver que vale la pena.» (mitad y final del nivel 1, Bruce amigo, aparición del mosquito). El remate llega en el final: «¿Qué les dije?» / «Valió cada minuto.»
 - Los diálogos originales de Jades se pulieron el 2026-12-15 a pedido suyo (más prolijos, partidos en líneas cortas y con algunos remates agregados); los de abajo son los vigentes.
 - **Acciones**: base (moverse, saltar, interactuar) → cargar ingredientes (nivel 2) → montar a Bruce (fin del nivel 2) → toallazo (nivel 3).
 - Física: velocidad 230 px/s, salto de ~108 px de alto y ~155 px de largo, con margen para saltar tarde (0,1 s) y salto anticipado (0,12 s).
@@ -76,14 +77,14 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
 - Sir Jad lleva las botas en la mano.
 - Diálogos:
   - Inicio: «Primera misión del día: llevarle sus botas de obra a la Reina.» / «Y rápido, antes de que se lastime esos piecitos talle XXS.»
-  - Mitad (x > 2110): «Se preguntarán por qué hago estas cosas. Estas tareas herculeanas.» / «Les aseguro que todo tiene una explicación lógica y razonable. Pronto verán.»
+  - Mitad (x > 2110): «Sé que parece que estoy haciendo demasiado. Tareas herculeanas, dirán algunos.» / «Pero van a ver que vale la pena.»
   - Final, al interactuar con la reina (x = 4150):
     - Reina: «¡Gracias, Jadi! Te ganaste el título de honor: Chanturria.» (aparece el cartel «Título de honor obtenido: Chanturria»)
     - Jad: «Chanturria... Esto va directo al currículum.»
     - Reina: «¡Me voy a correr! Hablamos después.»
     - La reina sale disparada hacia la derecha levantando polvo.
-    - Jad: «Bueno... no me dio el tiempo de mostrarles la explicación.»
-    - Jad: «Pero les aseguro que hay una razón que compensa cualquier peligro y cualquier riesgo. Cuando la alcance, verán.»
+    - Jad: «Sí: crucé una obra entera esquivando ladrillos y ella se fue corriendo.»
+    - Jad: «Pero van a ver que vale la pena.»
     - Jad: «Un detalle: una reina peluchita promedio corre a 45 km/h.»
     - Jad: «Voy a precisar ayuda. Ayuda con cuatro patas.»
 
@@ -101,7 +102,7 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
   - Nachos: nachos, carne, guacamole.
   - Carbonara: pasta, huevo, parmesano.
 - Peligros: 3 hornallas que largan fuego de a ratos.
-- Con las 4 comidas: «Cuatro platos. Con esto alcanza para la ofrenda.» / «Al portal del inframundo. Un martes cualquiera.» (agregada para guiar).
+- Con las 4 comidas: «Tiramisú, cheesecake, nachos y carbonara: todas comidas que hicimos con la Reina.» / «Sin ella ayudando no se siente igual.» / «En fin. Con esto alcanza para la ofrenda: al portal del inframundo.»
 - **Portal** (x = 3070): con las 4 comidas, E hace la ofrenda. Las comidas vuelan al portal, tiembla todo y sale Bruce.
   - Jad: «Con esta ofrenda de comida invoco al guardián del inframundo...» / «¡El Cancerbero!» (agregadas)
   - Bruce: «¡GUAU!»
@@ -111,7 +112,7 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
   - 3 rondas: 2, 3 y 4 embestidas, cada vez más rápidas (380, 440 y 500 px/s).
   - Después de cada ronda queda cansado 4,5 s: acercarse y E para acariciarlo. Si no se llega, repite la ronda.
   - Con 3 caricias se vuelve amigo y montura.
-- Jad: «Adiestrar al Cancerbero no es nada en comparación con la recompensa que me espera.» / «Y con él sí puedo alcanzar a la Reina. ¡Arre, Bruce!» Se sube y salen corriendo.
+- Jad: «Adiestrar al guardián del inframundo. Sí, ya sé: parece demasiado.» / «Pero van a ver que vale la pena.» / «Y con él sí puedo alcanzar a la Reina. ¡Arre, Bruce!» Se sube y salen corriendo.
 
 ### 5.5 Cabalgata (transición)
 
@@ -124,23 +125,26 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
 - 10 invitados: 4 en el patio y 6 adentro, paseando y hablando.
 - Inicio: «Llegamos al castillo de la Reina justo a tiempo. Gracias, Bruce.» / «Hay... bastante gente. Vamos al cuarto de trono.»
 - Puerta, primera vez:
-  - Reina: «Jadi, necesito que eches a todos para tener un poco de paz.»
+  - Reina: «Jadi, necesito que eches a todos para tener paz y privacidad.»
   - Reina: «Tomá. Con esto deberías poder.»
   - Jad: «Una toalla. Perfecto. Domé a un cancerbero a puras caricias; esto es un lujo.» → recibe la toalla. Cartel «Nueva acción: ¡Toallazo!».
 - Toallazo: alcance de 88 px hacia donde se apunta, 0,38 s entre golpes. Cada invitado golpeado sale volando con un «¡PAF!» y una despedida.
 - Puerta con invitados todavía: «Todavía escucho gente, Jadi.» (agregada)
-- Casa vacía, puerta: «Ahh... qué silencio hermoso.» / «Porfi, vos esperame en el patio, amor.»
-- Al llegar al patio: **jefe Mosquito Gigante** (8 de vida).
-  - Jad: «Les juro que todo esto es por una buena causa...» / «¿Y ese zumbido?»
-  - Sobrevuela, apunta 0,8 s (línea roja) y se tira en picada. La picada saca una vida.
-  - Queda clavado en el piso 1,8 s: ahí se le pega (hasta 2 toallazos por vez). También se le puede pegar en el aire si se llega.
+- Casa vacía, puerta: Reina: «Gracias, gordi.» / «Pero «todos» te incluye a vos. Andá al patio y esperame ahí.» / Jad: «Ah. Yo también. Entendido.» El motivo no se explica nunca: queda implícito.
+- Al llegar al patio: **jefe Mosquito Gigante** (10 de vida).
+  - Jad: «¿Y ese zumbido?» → el mosquito baja hasta quedar a la vista → Jad: «Un mosquito gigante. Ya sé, ya sé: parece demasiado.» / «Pero van a ver que vale la pena.»
+  - Sobrevuela 1,5 s y elige un ataque (alterna, con algo de azar):
+    - **Picada**: apunta 0,45 s (línea roja) y se tira en diagonal a donde estaba Sir Jad. Se esquiva corriéndose.
+    - **Embestida de costado**: baja al costado más lejano, marca 0,5 s una franja roja al ras del piso y cruza todo el patio. Se esquiva saltando.
+  - Cualquiera de las dos saca una vida. Al terminar queda clavado 1,5 s: ahí se le pega (hasta 2 toallazos por vez). También se le puede pegar en el aire si se llega.
+  - Con la mitad de la vida se enoja («¡Se enojó!»): la picada marca solo 0,36 s y la embestida es de ida y vuelta (hay que saltar dos veces).
   - Al llegar a 0 sale volando al cielo.
 - Entra la reina por la entrada del patio: «Bueno, gordi, ¿vamos a dormir?»
 
 ### 5.7 Final
 
 Vista de la cama, con franjas de cine: se tapan, ella se arrima, le pasa el brazo por arriba (el brazo se ve entero sobre el pecho de él, con la manga lila del pijama) y le da un besito en el cachete, con «¡muac!» y un corazón. Sir Jad sonríe con los ojos cerrados y **no** se ruboriza. Bruce duerme a los pies.
-Jad: «Esto. Todo era por esto.» / «Yo les dije que valía la pena.» → se van las franjas y aparece «Fin / The End» con lluvia de corazones.
+Jad: «¿Qué les dije?» / «Valió cada minuto.» → se van las franjas y aparece «Fin / The End» con lluvia de corazones.
 
 ## 6. Atajos para probar
 
