@@ -195,7 +195,7 @@
         });
         // el brazo de ella, por arriba de la manta y de Sir Jad
         if (abrazo > 0.02) {
-          const x1 = rx - 16, y1 = ry + 58, x2 = x1 + (392 - x1) * abrazo, y2 = y1 + 34 * abrazo, mx = (x1 + x2) / 2 + 6, my = y1 - 6;
+          const x1 = rx - 16, y1 = ry + 58, x2 = x1 - 50 * abrazo, y2 = y1 + 22 * abrazo, mx = (x1 + x2) / 2 + 4, my = y1 - 4;
           D.curva(c, x1, y1, mx, my, x2, y2, D.OUT, 27); D.curva(c, x1, y1, mx, my, x2, y2, PIEL_R, 23);
           D.curva(c, x1, y1, (x1 + mx) / 2, (y1 + my) / 2, (x1 + 2 * mx + x2) / 4, (y1 + 2 * my + y2) / 4, PIJAMA_R, 23);   // manga: la primera mitad
           D.pieza(c, PIEL_R, D.fC(x2 - 1, y2 + 1, 13), 2);
