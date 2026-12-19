@@ -33,10 +33,10 @@ J.nivel1 = (op = {}) => {
     p.congelado = true;
     J.audio.sfx('agarrar');
     J.dialogo.decir([
-      { q: 'reina', t: '¡Jadi! ¡Mis botitas! Ay, no hacía falta, mi amor... Gracias.' },
+      { q: 'reina', t: '¡Eh, Jadi! ¡Las botas! Buenísimo, gracias, amorcito.' },
       { q: 'reina', t: 'Te ganaste un título de honor: ¡Chanturria!', al: () => { J.chanturria = -1; J.cartel('Título de honor obtenido', '«Chanturria»'); J.audio.sfx('fanfarria'); } },
       'Chanturria... Esto va directo al currículum.',
-      { q: 'reina', t: 'Bueno, me voy a correr un ratito. Hablamos después, ¿sí? ¡Besito!' },
+      { q: 'reina', t: 'Bueno, me voy a correr. ¡Nos vemos después!' },
     ], () => { huida = 1; J.audio.sfx('zum'); });
   }
 

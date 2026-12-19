@@ -58,14 +58,14 @@ J.nivel3 = (op = {}) => {
   function puerta() {
     const R_ = t => ({ q: 'reina', t });
     if (fase === 'llegada') {
-      J.dialogo.decir([R_('Jadi, amor... perdón que te moleste. ¿Me hacés un favorcito?'), R_('Necesito que eches a todos, porfi. Quiero un poquito de paz y privacidad.'), R_('Tomá, usá esto. Es la toalla buena, eh. No me la arruines.'), 'Una toalla. Contra diez invitados. Bueno.'], () => {
+      J.dialogo.decir([R_('Jadi, perdoná que te moleste. ¿Me hacés un favor?'), R_('Necesito que eches a todos. Quiero un poco de paz y privacidad.'), R_('Tomá, usá esto. Es la toalla buena, eh. No me la arruines.'), 'Una toalla. Contra diez invitados. Bueno.'], () => {
         fase = 'echar'; p.toalla = true; toallaVuelo = 0.8;
         J.audio.sfx('fanfarria');
         J.cartel('Nueva acción: ¡Toallazo!', 'Click para chicotear la toalla hacia donde apuntes (o tecla F)', 7);
       });
-    } else if (fase === 'echar') J.dialogo.decir([R_('Gordi... todavía escucho gente. ¿Los estás echando o te quedaste charlando?')]);
-    else if (fase === 'vacia') J.dialogo.decir([R_('¡Ay, gracias, gordi! Perdón por el lío.'), R_('Pero... «todos» te incluye a vos, eh.'), R_('Andá al patio y esperame ahí, porfi. Ya voy.'), 'Ah. Yo también. Entendido.'], () => { fase = 'alPatio'; });
-    else if (fase === 'alPatio') J.dialogo.decir([R_('Al patio, gordi, porfi. Ya voy, ya voy.')]);
+    } else if (fase === 'echar') J.dialogo.decir([R_('Gordi, todavía escucho gente. ¿Los estás echando o te quedaste charlando?')]);
+    else if (fase === 'vacia') J.dialogo.decir([R_('¡Gracias, gordi! Perdón por el lío.'), R_('Pero «todos» te incluye a vos, eh.'), R_('Andá al patio y esperame ahí, porfi. Ya voy.'), 'Ah. Yo también. Entendido.'], () => { fase = 'alPatio'; });
+    else if (fase === 'alPatio') J.dialogo.decir([R_('Al patio, gordi. Ya voy, ya voy.')]);
   }
 
   function actualizarInvitados(dt) {
@@ -289,7 +289,7 @@ J.nivel3 = (op = {}) => {
         if (reina.x < hasta) { reina.x += 95 * dt; reina.fase += dt * 9; }
         else if (!reina.hablo) {
           reina.hablo = true;
-          J.dialogo.decir([{ q: 'reina', t: '¿Qué fue todo ese ruido? ¿Te estabas peleando con un mosquito?' }, { q: 'reina', t: 'Espero que no me hayas manchado la pared.' }, { q: 'reina', t: 'Bueno, gordi... ¿vamos a dormir?' }], () => J.irA(J.final));
+          J.dialogo.decir([{ q: 'reina', t: '¿Qué fue todo ese ruido? ¿Te estabas peleando con un mosquito?' }, { q: 'reina', t: 'Espero que no me hayas manchado la pared.' }, { q: 'reina', t: 'Bueno, gordi, ¿vamos a dormir?' }], () => J.irA(J.final));
         }
       }
       J.seguir(cam, peleando ? J.W / 2 : cx, ANCHO, dt);
