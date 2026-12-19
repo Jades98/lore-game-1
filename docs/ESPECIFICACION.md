@@ -64,11 +64,10 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
 
 ### 5.2 Intro (texto sobre negro)
 
-1. «Bienvenidos a nuestra historia.»
-2. «Hoy les voy a contar sobre la mujer más importante del mundo: la Reina Peluchita.»
-3. «Es compacta, abrazable y corre como un misil.»
-4. «No hay nada que yo no haría por ella. Nada. Ya lo van a comprobar.»
-5. «Así que acompáñenme en mis travesías, contadas con una pizca, apenas perceptible, de exageración.»
+1. «Todo lo que van a ver pasó de verdad.»
+2. «La protagonista es la Reina Peluchita: compacta, abrazable y corre como un misil.»
+3. «Yo soy Jad. Hago los mandados.»
+4. «Puede que haya exagerado uno o dos detalles. Ustedes ni lo van a notar.»
 
 ### 5.3 Nivel 1 — La obra
 
@@ -80,8 +79,8 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
   - Inicio: «Primera misión del día: llevarle sus botas de obra a la Reina.» / «Y rápido, antes de que se lastime esos piecitos talle XXS.»
   - Mitad (x > 2110): «Sé que parece que estoy haciendo demasiado. Tareas herculeanas, dirán algunos.» / «Pero van a ver que vale la pena.»
   - Final, al interactuar con la reina (x = 4150):
-    - Reina: «¡Jadi! ¿Viniste hasta acá por las botas? ¡Te dije que yo las iba a buscar!»
-    - Reina: «Y encima tardaste un poquito, eh. Igual te ganaste un título de honor: ¡Chanturria!» (aparece el cartel «Título de honor obtenido: Chanturria»). Desde acá, en el nombre del cuadro de diálogo se tacha «Sir» y queda «~~Sir~~ Chanturria Jad» por el resto del juego.
+    - Reina: «¡Jadi! ¡Mis botitas! Ay, no hacía falta, mi amor... Gracias.»
+    - Reina: «Te ganaste un título de honor: ¡Chanturria!» (aparece el cartel «Título de honor obtenido: Chanturria»). Desde acá, en el nombre del cuadro de diálogo se tacha «Sir» y queda «~~Sir~~ Chanturria Jad» por el resto del juego.
     - Jad: «Chanturria... Esto va directo al currículum.»
     - Reina: «Bueno, me voy a correr un ratito. Hablamos después, ¿sí? ¡Besito!»
     - La reina sale disparada hacia la derecha levantando polvo.

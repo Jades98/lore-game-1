@@ -39,11 +39,10 @@
 
   J.intro = () => {
     const L = [
-      'Bienvenidos a nuestra historia.',
-      'Hoy les voy a contar sobre la mujer más importante del mundo: la Reina Peluchita.',
-      'Es compacta, abrazable y corre como un misil.',
-      'No hay nada que yo no haría por ella. Nada. Ya lo van a comprobar.',
-      'Así que acompáñenme en mis travesías, contadas con una pizca, apenas perceptible, de exageración.',
+      'Todo lo que van a ver pasó de verdad.',
+      'La protagonista es la Reina Peluchita: compacta, abrazable y corre como un misil.',
+      'Yo soy Jad. Hago los mandados.',
+      'Puede que haya exagerado uno o dos detalles. Ustedes ni lo van a notar.',
     ];
     let i = 0, n = 0;
     return {
