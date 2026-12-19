@@ -1,7 +1,7 @@
 // Controles táctiles DE PRUEBA (para probar desde el celu). Cada botón simula una tecla,
 // así que el resto del juego no cambia. Para sacarlos: borrar este archivo y su <script> en index.html.
 (() => {
-  if (!navigator.maxTouchPoints) return;
+  if (!navigator.maxTouchPoints || !matchMedia('(pointer: coarse)').matches) return;   // solo celu o tablet: una laptop con pantalla táctil no los muestra
   // Posiciones en centésimas del lado corto de la pantalla (--u), dejando libre la muesca del iPhone.
   const lado = (l, n) => `${l}:calc(var(--u)*${n} + env(safe-area-inset-${l}))`;
   const BOTONES = [
