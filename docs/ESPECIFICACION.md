@@ -79,7 +79,7 @@ Fondo casi negro con estrellas, el título, los tres personajes y «Presioná En
   - Inicio: «Primera misión del día: llevarle sus botas de obra a la Reina.» / «Y rápido, antes de que se lastime esos piecitos talle XXS.»
   - Mitad (x > 2110): «Sé que parece que estoy haciendo demasiado. Tareas herculeanas, dirán algunos.» / «Pero van a ver que vale la pena.»
   - Final, al interactuar con la reina (x = 4150):
-    - Reina: «¡Eh, Jadi! ¡Las botas! Buenísimo, gracias, amorcito.»
+    - Reina: «¡Jadi! ¡Las botas! Buenísimo, gracias, amorcito.»
     - Reina: «Te ganaste un título de honor: ¡Chanturria!» (aparece el cartel «Título de honor obtenido: Chanturria»). Desde acá, en el nombre del cuadro de diálogo se tacha «Sir» y queda «~~Sir~~ Chanturria Jad» por el resto del juego.
     - Jad: «Chanturria... Esto va directo al currículum.»
     - Reina: «Bueno, me voy a correr. ¡Nos vemos después!»
